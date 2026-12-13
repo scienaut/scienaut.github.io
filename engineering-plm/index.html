@@ -2,89 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scienaut Engineering PLM Solutions | Open-source local-first PLM</title>
-<meta name="description" content="Download Scienaut Engineering PLM, a free open-source local-first product lifecycle management workspace for Windows.">
-<link rel="icon" type="image/png" href="../developer.png">
+<title>Scienaut Engineering PLM | Free Local-First Engineering Workspace</title>
+<meta name="description" content="Download Scienaut Engineering PLM v1.0.0 for Windows. Includes installer, source package, illustrated user manual and installation guide.">
 <style>
-:root{color-scheme:dark;--bg:#071421;--panel:#102236;--panel2:#152c42;--line:#294158;--text:#f2f6fb;--muted:#b1c0d0;--green:#12d640;--blue:#77a9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#173653 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.65 "Open Sans",Segoe UI,Arial,sans-serif}
-a{color:#9fc1ff}a:hover{color:#fff}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
-header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(7,20,33,.82)}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;letter-spacing:.13em;color:#fff;text-decoration:none}.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:500}.back{font-size:14px;text-decoration:none}
-.hero{padding:76px 0 52px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:14px 0 18px;max-width:850px}.hero p{font-size:19px;color:var(--muted);max-width:790px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:750;border:1px solid var(--line);color:var(--text);background:var(--panel)}.button.primary{background:var(--green);border-color:var(--green);color:#061521}.button:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.note{border-left:4px solid #f3bf58;background:#302b1d;padding:14px 18px;border-radius:5px;color:#f8e9c8;margin-top:26px}.section{padding:30px 0 48px}.section h2{font-size:28px;margin:0 0 8px}.lead{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{margin:0 0 8px;font-size:18px}.card p,.card li{color:var(--muted)}.card ul{padding-left:20px}
-.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-top:20px;overflow-x:auto}.tab{cursor:pointer;background:transparent;border:1px solid transparent;color:var(--muted);padding:12px 16px;font:inherit;font-weight:700;white-space:nowrap;border-radius:8px 8px 0 0}.tab[aria-selected=true]{background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel);color:var(--green)}.tabpanel{display:none;background:var(--panel);border:1px solid var(--line);border-top:0;padding:24px;border-radius:0 0 12px 12px}.tabpanel.active{display:block}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:4px 0 20px 52px;color:var(--muted)}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#203b55;color:var(--green);font-weight:800}
-.manual-frame{width:100%;height:min(78vh,900px);min-height:550px;border:1px solid var(--line);border-radius:8px;background:#fff}.manual-loading{padding:26px;background:#0b1928;border-radius:8px;color:var(--muted)}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.check{padding:12px 14px;border:1px solid var(--line);background:#0c1c2b;border-radius:8px;color:var(--muted)}footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-@media(max-width:640px){.hero{padding-top:48px}.top{align-items:flex-start;flex-direction:column}.tabpanel{padding:16px}.manual-frame{min-height:420px}}
+:root{color-scheme:dark;--bg:#071421;--panel:#102236;--panel2:#152c42;--line:#294158;--text:#f2f6fb;--muted:#b1c0d0;--blue:#2f91ff;--cyan:#16c7e8;--orange:#ff781f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#163b61 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+a{color:#9fcaff}a:hover{color:#fff}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{padding:20px 0;border-bottom:1px solid var(--line);background:rgba(7,20,33,.88)}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;letter-spacing:.1em;color:#fff;text-decoration:none}.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:500}.back{font-size:14px;text-decoration:none}
+.hero{padding:70px 0 48px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;margin:14px 0 18px;max-width:900px}.hero p{font-size:19px;color:var(--muted);max-width:850px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.button{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:750;border:1px solid var(--line);color:var(--text);background:var(--panel)}.button.primary{background:linear-gradient(100deg,var(--blue),var(--cyan));border:0;color:#061521}.button.secondary{border-color:var(--orange);color:#ffd0b2}
+.note{border-left:4px solid var(--orange);background:#302619;padding:14px 18px;border-radius:5px;color:#f8e9d5;margin-top:25px}.section{padding:30px 0 48px}.section h2{font-size:28px;margin:0 0 8px}.lead{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{margin:0 0 8px;font-size:18px}.card p,.card li{color:var(--muted)}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-top:20px;overflow-x:auto}.tab{cursor:pointer;background:transparent;border:1px solid transparent;color:var(--muted);padding:12px 16px;font:inherit;font-weight:700;white-space:nowrap;border-radius:8px 8px 0 0}.tab[aria-selected=true]{background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel);color:var(--cyan)}.tabpanel{display:none;background:var(--panel);border:1px solid var(--line);border-top:0;padding:24px;border-radius:0 0 12px 12px}.tabpanel.active{display:block}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:4px 0 18px 48px;color:var(--muted)}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#203b55;color:var(--cyan);font-weight:800}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.check{padding:12px 14px;border:1px solid var(--line);background:#0c1c2b;border-radius:8px;color:var(--muted)}code{color:#a9d5ff;overflow-wrap:anywhere}footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:640px){.hero{padding-top:46px}.top{align-items:flex-start;flex-direction:column}.tabpanel{padding:16px}}
 </style>
 </head>
 <body>
-<header><div class="wrap top"><a class="brand" href="../index.html">SCIENaut <small>ENGINEERING PLM SOLUTIONS · OPEN SOURCE</small></a><a class="back" href="../index.html">← Back to Hashim's portfolio</a></div></header>
+<header><div class="wrap top"><a class="brand" href="../index.html">SCIEN​AUT <small>ENGINEERING PLM SOLUTIONS</small></a><a class="back" href="../index.html">← Back to Hashim's portfolio</a></div></header>
 <main>
 <section class="wrap hero">
-<div class="eyebrow">Free · Open source · Local first</div>
+<div class="eyebrow">Free to use · Local-first · Windows</div>
 <h1>Engineering product data, organized around your BOM.</h1>
-<p>Scienaut Engineering PLM Solutions is a browser-based product lifecycle workspace for building and managing engineering item masters, multi-level bills of materials, revisions, and change history on your own Windows computer.</p>
-<div class="actions"><a class="button primary" href="../downloads/Scienaut-Engineering-PLM-Windows.zip" download>↓ Download Windows package (ZIP)</a><a class="button" href="#manual" data-tab-link="manual">Read the user manual</a><a class="button" href="https://github.com/scienaut/scienaut.github.io" target="_blank" rel="noopener">View open-source portfolio repository ↗</a></div>
-<div class="note"><strong>Runs locally on your PC.</strong> This portfolio page is informational; it does not host the PLM application online. The app uses a local browser interface, local API service, and SQLite database. There are no cloud accounts or multi-user access controls.</div>
+<p>Scienaut Engineering PLM is a desktop-oriented engineering data workspace for item masters, multi-level product structures, EBOMs, revisions, engineering documents and change history. The application runs locally on your Windows computer.</p>
+<div class="actions">
+<a class="button primary" href="https://github.com/scienaut/scienaut.github.io/releases/download/V1.0.0/Scienaut_Engineering_PLM_Branded_Package_With_Installation_Guide.zip">↓ Download PLM v1.0.0 package</a>
+<a class="button secondary" href="https://github.com/scienaut/scienaut.github.io/releases/tag/V1.0.0" target="_blank" rel="noopener">View release notes ↗</a>
+</div>
+<div class="note"><strong>One download contains the complete release package.</strong> Extract the ZIP and run <code>installer-output/Scienaut_Engineering_PLM_Setup.exe</code>. The package also contains the source project, illustrated User Manual and Installation &amp; Troubleshooting Guide. End users do not need Python or Node.js to run the prebuilt installer.</div>
 </section>
 <section class="wrap section">
-<h2>What you can do</h2><p class="lead">A practical engineering data workspace with relationships kept between items, BOM occurrences, and revisions.</p>
+<h2>What you can do</h2><p class="lead">A practical engineering data workspace with relationships maintained between items, BOM occurrences and revisions.</p>
 <div class="grid">
-<article class="card"><h3>🧩 Product structure</h3><p>Build multi-level assemblies and parts, reuse shared items, and inspect parent-child relationships.</p></article>
-<article class="card"><h3>📋 Excel-style BOM</h3><p>Edit BOM rows and hierarchy levels, import spreadsheets with a preview, and export engineering registers to Excel.</p></article>
-<article class="card"><h3>🗺 BOM mind map</h3><p>Explore product relationships in vertical or horizontal views with zoom, pan, item details, and links for repeated parts.</p></article>
-<article class="card"><h3>🔁 Revisions and changes</h3><p>Compare revisions, review audit history, prepare and release working revisions, and track scoped change notices.</p></article>
-<article class="card"><h3>📎 Engineering files</h3><p>Attach engineering documents to items or revisions and keep them inside local database backups.</p></article>
-<article class="card"><h3>💾 Local backups</h3><p>Create and restore verified SQLite backups. Your product data remains on the computer where you run the app.</p></article>
+<article class="card"><h3>Product Structure</h3><p>Build multi-level assemblies and parts, reuse shared items, and inspect parent-child relationships.</p></article>
+<article class="card"><h3>Excel-style BOM Data Entry</h3><p>Edit BOM rows and hierarchy levels, import spreadsheets with a preview, and export engineering registers to Excel.</p></article>
+<article class="card"><h3>BOM Mind Map</h3><p>Explore product relationships in vertical or horizontal views with zoom, pan, item details and repeated-use links.</p></article>
+<article class="card"><h3>Revisions &amp; Change Notices</h3><p>Compare revisions, review audit history, prepare working revisions and manage scoped change notices.</p></article>
+<article class="card"><h3>Engineering Documents</h3><p>Attach engineering files to items or revisions and retain them with local database backups.</p></article>
+<article class="card"><h3>Backup &amp; Restore</h3><p>Create and restore verified SQLite backups. Product data remains on the computer where you run the app.</p></article>
 </div>
 </section>
 <section class="wrap section" id="guide">
-<h2>Explore the guide</h2><p class="lead">Read about the application, installation, or the illustrated product manual without leaving this page.</p>
+<h2>Download, setup and documentation</h2><p class="lead">The v1.0.0 release package includes all end-user files in one ZIP archive.</p>
 <div class="tabs" role="tablist" aria-label="PLM information">
 <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
-<button class="tab" id="tab-setup" role="tab" aria-selected="false" aria-controls="panel-setup">Download &amp; setup</button>
-<button class="tab" id="tab-manual" role="tab" aria-selected="false" aria-controls="panel-manual">User manual</button>
+<button class="tab" id="tab-setup" role="tab" aria-selected="false" aria-controls="panel-setup">Install the application</button>
+<button class="tab" id="tab-manual" role="tab" aria-selected="false" aria-controls="panel-manual">User Manual</button>
+<button class="tab" id="tab-troubleshooting" role="tab" aria-selected="false" aria-controls="panel-troubleshooting">Installation Guide</button>
 </div>
 <section class="tabpanel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-<h3>How the local application works</h3>
-<p>The interface opens in your browser, while its API and database run on your own PC. The first launch installs the project's Python and JavaScript dependencies; after setup, the launcher starts the local services and opens the workspace.</p>
-<div class="checks"><div class="check"><strong>Operating system</strong><br>Windows 10 or 11</div><div class="check"><strong>Required tools</strong><br>Python with the Windows <code>py</code> launcher, plus Node.js and npm</div><div class="check"><strong>First setup</strong><br>Internet connection required to install dependencies</div><div class="check"><strong>Data location</strong><br><code>local_data/Database/engineering_plm.sqlite3</code> inside the extracted app folder</div></div>
+<h3>Release v1.0.0</h3><div class="checks">
+<div class="check"><strong>Current release</strong><br>v1.0.0</div>
+<div class="check"><strong>Platform</strong><br>Windows 10 / Windows 11, 64-bit</div>
+<div class="check"><strong>Distribution</strong><br>One ZIP containing the installer, source and documentation</div>
+<div class="check"><strong>Runtime</strong><br>Local application, local API and SQLite database</div>
+</div>
+<p>The downloadable package is hosted as a GitHub Release asset. The application is not hosted as an online multi-user service. It is designed for local use on an individual computer.</p>
 </section>
 <section class="tabpanel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
-<h3>Download and start on Windows</h3>
+<h3>Install on Windows — end-user steps</h3>
 <ol class="steps">
-<li><strong>Install prerequisites.</strong> Install Python 3 and Node.js (LTS), including npm. Open PowerShell and check that <code>py --version</code> and <code>npm --version</code> both work.</li>
-<li><strong>Download and extract.</strong> Use the Download Windows package button above. Extract the complete ZIP into a writable folder, for example <code>Documents\Scienaut-PLM</code>. Do not run the app from inside the ZIP preview.</li>
-<li><strong>Launch the workspace.</strong> Double-click <code>Open_Engineering_PLM.vbs</code> for the one-click launcher. The first run creates the Python environment, installs required packages, prepares the database, and installs frontend packages. This may take a few minutes.</li>
-<li><strong>Use the browser app.</strong> The launcher opens the local application, normally at <code>http://127.0.0.1:5173</code>. If that port is busy, the launcher chooses another available port and opens it.</li>
-<li><strong>Keep the extracted folder.</strong> The database and app files live there. Use the app's Backup &amp; restore feature before moving, deleting, or replacing the folder.</li>
+<li><strong>Download the release package.</strong> Select <em>Download PLM v1.0.0 package</em> above and save the ZIP file.</li>
+<li><strong>Extract the ZIP.</strong> Right-click the downloaded ZIP, choose <em>Extract All</em>, and extract it to a folder you can access.</li>
+<li><strong>Locate the installer.</strong> Open the extracted project folder, then open <code>installer-output</code> and find <code>Scienaut_Engineering_PLM_Setup.exe</code>.</li>
+<li><strong>Run the installer.</strong> Double-click the EXE, review the Windows permission prompt and follow the setup wizard.</li>
+<li><strong>Launch Scienaut Engineering PLM.</strong> Use the Start Menu shortcut. The application should open in your default browser.</li>
+<li><strong>Keep your data safe.</strong> Use Backup &amp; Restore regularly. Do not delete the application data folder when upgrading or uninstalling unless you deliberately intend to remove your records.</li>
 </ol>
-<div class="note"><strong>Need to see startup messages or stop the server?</strong> Run <code>start_application.bat</code> directly to use a visible console. Keep that window open while using the app; press <code>Ctrl+C</code> in it to stop the local services. The VBS launcher hides the console.</div>
-<h3 style="margin-top:28px">Good practice and warnings</h3>
-<ul>
-<li>Keep one extracted copy as the active workspace and make regular backups to another drive.</li>
-<li>Do not delete <code>local_data</code> or overwrite the SQLite database unless you have a verified backup.</li>
-<li>The application is designed for one local computer. It does not provide user accounts, access permissions, or shared online collaboration.</li>
-<li>The first run downloads dependencies from package registries. After setup, the application services run on your computer; do not expose the local API port to a public network.</li>
-<li>Demo mass and cost values are examples, not engineering reference data. Check engineering entries before using them for manufacturing or release decisions.</li>
-<li>Releasing revisions locks released data. Follow the app's child-before-parent release order and use a new working revision for changes.</li>
-</ul>
+<div class="note"><strong>For ordinary users:</strong> the prebuilt Windows installer is intended to bundle the runtime. Python, Node.js, npm, PowerShell and Inno Setup are developer/build tools and are not prerequisites for using the installed application.</div>
 </section>
 <section class="tabpanel" id="panel-manual" role="tabpanel" aria-labelledby="tab-manual">
-<h3>Latest Illustrated User Manual</h3><p class="lead">Updated guide using screenshots from the latest Scienaut Engineering PLM application. It explains the interface and complete workflows with a Warehouse Conveyor Sorting System example, including product structure, EBOM, components, revisions, change notices, engineering documents, exports, and backups.</p><p><strong>Prepared by Hashim Khan.</strong> The guide is intended for engineers and first-time users, with simple explanations and a practical warehouse conveyor example.</p>
-<div class="actions" style="margin:0 0 16px"><a class="button primary" href="../downloads/Scienaut-Engineering-PLM-User-Manual.pdf" download>↓ Download latest illustrated PDF manual</a><a class="button" href="../downloads/Scienaut-Engineering-PLM-User-Manual.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></div>
-<iframe class="manual-frame" title="Latest Scienaut Engineering PLM user manual — Warehouse Conveyor Sorting System example" src="../downloads/Scienaut-Engineering-PLM-User-Manual.pdf"></iframe>
+<h3>Scienaut Engineering PLM — Illustrated User Manual</h3>
+<p>The user manual uses screenshots from the latest application and explains the interface with a Warehouse Conveyor Sorting System example. It covers Product Structure, EBOM, Excel-style BOM, BOM Mind Map, Item Master, Where Used, revisions, changes, engineering documents, exports and backups.</p>
+<p><strong>Where to find it after downloading:</strong> in the extracted package, open <code>docs/Scienaut-Engineering-PLM-User-Manual.pdf</code>. The installed application also includes the manual in its manual resources.</p>
+<a class="button primary" href="https://github.com/scienaut/scienaut.github.io/releases/download/V1.0.0/Scienaut_Engineering_PLM_Branded_Package_With_Installation_Guide.zip">↓ Download package containing User Manual</a>
 </section>
+<section class="tabpanel" id="panel-troubleshooting" role="tabpanel" aria-labelledby="tab-troubleshooting">
+<h3>Installation &amp; Troubleshooting Guide</h3>
+<p>The guide includes step-by-step end-user installation, developer release-build instructions, startup checks, troubleshooting, log locations and data-preservation guidance.</p>
+<p><strong>Where to find it after downloading:</strong> in the extracted package, open <code>docs/Scienaut-Engineering-PLM-Installation-and-Troubleshooting-Guide.pdf</code>.</p>
+<a class="button primary" href="https://github.com/scienaut/scienaut.github.io/releases/download/V1.0.0/Scienaut_Engineering_PLM_Branded_Package_With_Installation_Guide.zip">↓ Download package containing Installation Guide</a>
+</section>
+</section>
+<section class="wrap section">
+<h2>Developer / source package</h2>
+<p class="lead">The same release ZIP includes the project source, frontend, backend, installer scripts, documentation and branding assets. Developers can use the build instructions in the Installation &amp; Troubleshooting Guide to create a new Windows installer.</p>
+<a class="button" href="https://github.com/scienaut/scienaut.github.io/releases/tag/V1.0.0" target="_blank" rel="noopener">Open GitHub release and assets ↗</a>
 </section>
 </main>
-<footer><div class="wrap">Scienaut Engineering PLM Solutions · MIT License · Local-first software. <a href="https://github.com/scienaut/scienaut.github.io">Browse the portfolio repository</a>.</div></footer>
+<footer><div class="wrap">Scienaut Engineering PLM · Created by Hashim Khan · Release v1.0.0 · Local-first engineering software. <a href="https://github.com/scienaut/scienaut.github.io">Portfolio repository</a>.</div></footer>
 <script>
 (function(){
  const tabs=[...document.querySelectorAll('[role="tab"]')],panels=[...document.querySelectorAll('[role="tabpanel"]')];
- function select(name){const tab=document.getElementById('tab-'+name);if(!tab)return;tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));panels.forEach(p=>p.classList.toggle('active',p.id===tab.getAttribute('aria-controls')));if(name==='manual'){history.replaceState(null,'','#manual');}}
+ function select(name){const tab=document.getElementById('tab-'+name);if(!tab)return;tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));panels.forEach(p=>p.classList.toggle('active',p.id===tab.getAttribute('aria-controls')));history.replaceState(null,'','#'+name);}
  tabs.forEach(t=>t.addEventListener('click',()=>select(t.id.replace('tab-',''))));
- document.querySelectorAll('[data-tab-link="manual"]').forEach(a=>a.addEventListener('click',()=>select('manual')));
- if(location.hash==='#manual')select('manual');
+ const hash=location.hash.replace('#','');if(['setup','manual','troubleshooting','overview'].includes(hash))select(hash);
 })();
 </script>
 </body></html>
