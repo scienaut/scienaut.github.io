@@ -1569,7 +1569,9 @@
           return response.json();
         })
         .then(function (data) {
-          var countries = Array.isArray(data.countries) ? data.countries.slice(0,10) : [];
+          var countries = Array.isArray(data.countries) ? data.countries.filter(function (country) {
+            return country && /^[A-Z]{2}$/.test(country.code || '');
+          }).slice(0,10) : [];
           countries.forEach(function (country) {
             if (!/^[A-Z]{2}$/.test(country.code || '')) return;
             var name = country.name || country.code;
