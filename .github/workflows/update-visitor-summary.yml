@@ -82,7 +82,7 @@ jobs:
               json.dump(output, file, ensure_ascii=False, indent=2)
 
           print('All-time country entries available:', len(countries))
-print('Top 10 country entries written:', len(output['countries']))
+          print('Top 10 country entries written:', len(output['countries']))
           print('Top country codes:', ', '.join(item['code'] for item in output['countries']))
           PY
 
