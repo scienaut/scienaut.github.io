@@ -1581,7 +1581,12 @@
             wrap.tabIndex = 0;
             wrap.setAttribute('role', 'img');
             wrap.setAttribute('aria-label', name + ': ' + count.toLocaleString() + ' visitors');
-            wrap.setAttribute('data-tooltip', name + ' · ' + count.toLocaleString() + ' visitors');
+            var regionSummary = Array.isArray(country.regions) && country.regions.length
+              ? ' · ' + country.regions.map(function (region) {
+                  return region.name + ': ' + Number(region.count || 0).toLocaleString();
+                }).join(', ')
+              : '';
+            wrap.setAttribute('data-tooltip', name + ' · ' + count.toLocaleString() + ' visitors' + regionSummary);
             var img = document.createElement('img');
             img.className = 'country-flag';
             img.alt = '';
