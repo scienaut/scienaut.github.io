@@ -5,21 +5,26 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 181
+      "count": 200
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 10
+      "count": 11
     },
     {
       "code": "US",
       "name": "United States",
-      "count": 9
+      "count": 11
     },
     {
       "code": "FI",
       "name": "Finland",
+      "count": 8
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
       "count": 7
     },
     {
@@ -38,20 +43,15 @@
       "count": 5
     },
     {
+      "code": "DE",
+      "name": "Germany",
+      "count": 5
+    },
+    {
       "code": "VN",
       "name": "Vietnam",
       "count": 4
-    },
-    {
-      "code": "DE",
-      "name": "Germany",
-      "count": 4
-    },
-    {
-      "code": "CA",
-      "name": "Canada",
-      "count": 3
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-14 15:39 UTC"
 }
