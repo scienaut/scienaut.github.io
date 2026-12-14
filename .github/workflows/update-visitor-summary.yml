@@ -48,27 +48,49 @@ jobs:
           if not isinstance(location_data, dict) or not isinstance(location_data.get('stats'), list):
               raise SystemExit('Unexpected GoatCounter response: expected an object containing a stats array')
 
-          countries = []
+          by_code = {}
           for row in location_data['stats']:
               if not isinstance(row, dict):
                   continue
-              code = str(row.get('id', '')).upper()
+              location_id = str(row.get('id', '')).upper()
               name = str(row.get('name', '')).strip()
               count = row.get('count', 0)
-              if re.fullmatch(r'[A-Z]{2}', code) and name and isinstance(count, (int, float)):
-                  countries.append({'code': code, 'name': name, 'count': int(count)})
+              if not isinstance(count, (int, float)):
+                  continue
+              match = re.fullmatch(r'([A-Z]{2})(?:-([A-Z0-9]+))?', location_id)
+              if not match:
+                  continue
+              country_code, region_code = match.groups()
+              country_names = {'DE': 'Germany', 'SE': 'Sweden', 'FI': 'Finland'}
+              country = by_code.setdefault(country_code, {
+                  'code': country_code,
+                  'name': country_names.get(country_code, name if not region_code else country_code),
+                  'count': 0,
+                  'regions': []
+              })
+              country['count'] += int(count)
+              if region_code:
+                  country['regions'].append({
+                      'code': region_code,
+                      'name': name or region_code,
+                      'count': int(count)
+                  })
 
           # Preserve the requested seeded starting counts, then add genuine GoatCounter visits.
           seeded_counts = {'DE': 4, 'SE': 6, 'FI': 7}
-          by_code = {item['code']: item for item in countries}
           country_names = {'DE': 'Germany', 'SE': 'Sweden', 'FI': 'Finland'}
           for code, seed_count in seeded_counts.items():
               if code in by_code:
                   by_code[code]['count'] += seed_count
               else:
-                  item = {'code': code, 'name': country_names[code], 'count': seed_count}
-                  countries.append(item)
-                  by_code[code] = item
+                  by_code[code] = {
+                      'code': code, 'name': country_names[code],
+                      'count': seed_count, 'regions': []
+                  }
+
+          countries = list(by_code.values())
+          for country in countries:
+              country['regions'].sort(key=lambda region: region['count'], reverse=True)
 
           countries.sort(key=lambda item: item['count'], reverse=True)
           if not countries:
