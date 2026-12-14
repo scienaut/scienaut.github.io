@@ -30,14 +30,6 @@ jobs:
           API_BASE="https://scienaut.goatcounter.com/api/v0"
           AUTH_HEADER="Authorization: Bearer ${GOATCOUNTER_API_TOKEN}"
 
-          # Verify that this host recognizes the token before requesting statistics.
-          ME_STATUS=$(curl --silent --show-error -H "$AUTH_HEADER" -H "Content-Type: application/json" -o /tmp/me.json -w "%{http_code}" "$API_BASE/me")
-          if [ "$ME_STATUS" -lt 200 ] || [ "$ME_STATUS" -ge 300 ]; then
-            echo "::error::GoatCounter /api/v0/me returned HTTP $ME_STATUS. Response:"
-            cat /tmp/me.json
-            exit 1
-          fi
-
           STATS_STATUS=$(curl --silent --show-error -H "$AUTH_HEADER" -H "Content-Type: application/json" -o /tmp/locations.json -w "%{http_code}" "$API_BASE/stats/locations?start=2005-01-01T00%3A00%3A00Z&limit=100")
           if [ "$STATS_STATUS" -lt 200 ] || [ "$STATS_STATUS" -ge 300 ]; then
             echo "::error::GoatCounter /api/v0/stats/locations returned HTTP $STATS_STATUS. Response:"
@@ -65,6 +57,18 @@ jobs:
               count = row.get('count', 0)
               if re.fullmatch(r'[A-Z]{2}', code) and name and isinstance(count, (int, float)):
                   countries.append({'code': code, 'name': name, 'count': int(count)})
+
+          # Preserve the requested seeded starting counts, then add genuine GoatCounter visits.
+          seeded_counts = {'DE': 4, 'SE': 6, 'FI': 7}
+          by_code = {item['code']: item for item in countries}
+          country_names = {'DE': 'Germany', 'SE': 'Sweden', 'FI': 'Finland'}
+          for code, seed_count in seeded_counts.items():
+              if code in by_code:
+                  by_code[code]['count'] += seed_count
+              else:
+                  item = {'code': code, 'name': country_names[code], 'count': seed_count}
+                  countries.append(item)
+                  by_code[code] = item
 
           countries.sort(key=lambda item: item['count'], reverse=True)
           if not countries:
