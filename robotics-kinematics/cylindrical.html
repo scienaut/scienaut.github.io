@@ -23,7 +23,7 @@
 <div class="section"><h2>Current end-effector position</h2><div class="fieldgrid">
 <div class="field"><label>X (mm)</label><input id="xout" readonly></div><div class="field"><label>Y (mm)</label><input id="yout" readonly></div><div class="field"><label>Z (mm)</label><input id="zout" readonly></div><div class="field"><label>Radial distance ρ (mm)</label><input id="rhoout" readonly></div>
 </div><div id="status" class="status">Ready. Default configuration loaded.</div></div>
-<div class="section"><h2>Eight Cartesian target positions</h2><p class="hint">Edit X, Y, Z for each target, then select Solve to calculate inverse kinematics and animate the robot to that point. Select a row, then click the top view to set its X–Y position.</p>
+<div class="section"><h2>Eight Cartesian target positions</h2><p class="hint">Edit X, Y, Z for each target, then select Solve to calculate inverse kinematics and position the robot at that point. Select a row, then click the top view to set its X–Y position.</p>
 <div class="tablewrap"><table><thead><tr><th>#</th><th>X</th><th>Y</th><th>Z</th><th>Action</th></tr></thead><tbody id="targets"></tbody></table></div>
 <div class="btnrow"><button id="solveAll" class="primary">Solve all 8 targets</button><button id="path">Show path</button><button id="clearPath">Clear path</button></div><div id="targetStatus" class="status">Eight sample target positions are preloaded. You can edit all coordinates.</div></div>
 <div class="section"><h2>Numerical verification</h2><div class="hint">IK → FK round-trip residual (Cartesian distance). A valid reachable target should return a value near numerical precision.</div><div id="verification" class="math">Not calculated yet.</div></div>
@@ -68,8 +68,14 @@ function solveAll(){let n=0,fail=[];for(let i=0;i<8;i++){const p=getTarget(i),v=
 function clickTop(ev){const svg=$('top'),rect=svg.getBoundingClientRect(),xv=(ev.clientX-rect.left)/rect.width*520,yv=(ev.clientY-rect.top)/rect.height*330,s=scale2d(),x=(xv-260)/s,y=(160-yv)/s;$('t'+selected+'x').value=fmt(x);$('t'+selected+'y').value=fmt(y);drawAll();$('targetStatus').textContent='Target '+(selected+1)+' X–Y updated from top-view selection. Enter Z and press Solve.';$('targetStatus').className='status';}
 $('fk').addEventListener('click',()=>updateFK());['theta','d2','d3','h','a','zmin','zmax','rmin','rmax'].forEach(id=>$(id).addEventListener('change',()=>updateFK('Inputs updated. Recalculate or inspect current configuration.')));$('reset').addEventListener('click',()=>{Object.assign(q,{theta:35,d2:300,d3:400});$('h').value=245;$('a').value=350;$('zmin').value=0;$('zmax').value=790;$('rmin').value=0;$('rmax').value=900;setJointInputs();updateFK('Default example restored.');});$('solveAll').addEventListener('click',solveAll);$('path').addEventListener('click',()=>{pathOn=true;solveAll()});$('clearPath').addEventListener('click',()=>{pathOn=false;solutions=[];drawAll();$('pathInfo').textContent='Path cleared.';});$('top').addEventListener('click',clickTop);
 targetRows();selectTarget(0);updateFK('Default configuration loaded. FK model ready.');
-// Deterministic internal checks: origin-independent round trips and Jacobian finite differences.
-const tests=[[0,200,100],[45,300,400],[-120,0,250],[179,700,800]],g=geom();let maxErr=0;for(const t of tests){const p=fk(...t,g),v=ik(p.x,p.y,p.z,g),p2=fk(v.theta,v.d2,v.d3,g);maxErr=Math.max(maxErr,Math.hypot(p.x-p2.x,p.y-p2.y,p.z-p2.z));}
-$('verification').textContent='Built-in FK→IK→FK test set: '+tests.length+' configurations; maximum round-trip residual '+maxErr.toExponential(3)+' mm. This validates algebraic inversion for non-singular sample positions.';
+// Deterministic internal checks: FK/IK round trips and analytic Jacobian finite-difference comparison.
+const tests=[[0,200,100],[45,300,400],[-120,0,250],[179,700,800]],g=geom();let maxErr=0;
+for(const t of tests){const p=fk(...t,g),v=ik(p.x,p.y,p.z,g),p2=fk(v.theta,v.d2,v.d3,g);maxErr=Math.max(maxErr,Math.hypot(p.x-p2.x,p.y-p2.y,p.z-p2.z));}
+const qt=[rad(35),300,400],rhoT=g.a+400,eps=1e-6;
+const ja=[[-rhoT*Math.cos(qt[0]),0,-Math.sin(qt[0])],[-rhoT*Math.sin(qt[0]),0,Math.cos(qt[0])],[0,1,0]];
+const fkr=v=>{const rr=g.a+v[2];return[-rr*Math.sin(v[0]),rr*Math.cos(v[0]),g.h+v[1]];};
+const jn=[0,1,2].map(k=>{const vp=qt.slice(),vm=qt.slice();vp[k]+=eps;vm[k]-=eps;const pp=fkr(vp),pm=fkr(vm);return pp.map((v,i)=>(v-pm[i])/(2*eps));});
+let jErr=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)jErr=Math.max(jErr,Math.abs(ja[i][j]-jn[j][i]));
+$('verification').textContent='FK→IK→FK: '+tests.length+' configurations; maximum position residual '+maxErr.toExponential(3)+' mm. Analytic Jacobian vs central finite difference: maximum element error '+jErr.toExponential(3)+'. det(Jv) = ρ = '+fmt(rhoT)+' mm; singular only as ρ → 0.';
 })();
 </script></body></html>
