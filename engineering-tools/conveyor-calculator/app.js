@@ -135,6 +135,7 @@ function calculate(x) {
   if (x.direction==="downhill" && resistanceForce<0) missing.push("Net steady force is overhauling downhill; assess braking, regenerative operation and overhauling-load control.");
   if (Number.isFinite(availableGearboxTorque) && availableGearboxTorque < designDriveTorque) missing.push("Available gearbox output torque at the recommended motor rating is below the design torque requirement.");
   missing.push("Motor starting / peak torque capability is not verified from a manufacturer torque-speed curve; confirm it for the selected motor and drive.");
+  missing.push("Gearbox thermal rating, motor thermal duty, starts-per-hour limit and belt traction / slip are not validated by this preliminary model.");
   if (Math.abs(speedErrorPct)>5) missing.push("Selected gearbox ratio produces a belt speed more than 5% away from target; choose a different ratio or motor speed.");
   if (!motorRating) missing.push("Required motor rating exceeds the built-in standard motor rating list; obtain a manufacturer-specific selection.");
   const rows=[
