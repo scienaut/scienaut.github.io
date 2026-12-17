@@ -1,0 +1,25 @@
+name: Conveyor calculator V1.1 tests
+
+on:
+  pull_request:
+    paths:
+      - "engineering-tools/conveyor-calculator/**"
+      - ".github/workflows/conveyor-calculator-tests.yml"
+  push:
+    branches: [ "conveyor-calculator-v1.1" ]
+    paths:
+      - "engineering-tools/conveyor-calculator/**"
+      - ".github/workflows/conveyor-calculator-tests.yml"
+
+jobs:
+  calculation-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engineering-tools/conveyor-calculator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
