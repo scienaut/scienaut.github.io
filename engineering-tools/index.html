@@ -35,6 +35,9 @@
     .card h3 { margin:9px 0 10px; font-size:22px; }
     .card p { min-height:52px; color:var(--muted); line-height:1.65; font-size:14px; margin:0 0 22px; }
     .card-link { display:inline-flex; align-items:center; gap:9px; color:#fff; font-weight:700; font-size:14px; }
+    .tool-button { padding:12px 16px; border:1px solid rgba(18,214,64,.55); border-radius:10px; background:rgba(18,214,64,.10); transition:background .2s,border-color .2s,transform .2s; }
+    .tool-button:hover { color:#fff; background:rgba(18,214,64,.18); border-color:var(--green); transform:translateY(-1px); }
+    .tool-button .arrow { color:var(--green); }
     .arrow { color:var(--green); font-size:18px; }
     .note { margin-top:26px; border:1px dashed rgba(255,255,255,.2); border-radius:14px; padding:18px 20px; color:var(--muted); line-height:1.6; font-size:13px; }
     footer { border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:12px; }
@@ -169,7 +172,7 @@
         <span class="tag">Machine Design · Conveyor Engineering · V1.1</span>
         <h3>Belt Conveyor Motor & Gearbox Calculator</h3>
         <p>Calculate belt resistance, translating and rotating inertia, drive torque, required motor power and gearbox ratio with editable SI-unit inputs and engineering assumptions.</p>
-        <a class="card-link" href="conveyor-calculator/index.html">Open V1.1 Calculator <span class="arrow">→</span></a>
+        <a class="card-link tool-button" href="conveyor-calculator/index.html" data-ga-name="Open Conveyor Calculation Tool" data-ga-category="Engineering Tools">Open Conveyor Calculation Tool <span class="arrow" aria-hidden="true">→</span></a>
       </article>
 
       <article class="card">
