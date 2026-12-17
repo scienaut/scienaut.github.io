@@ -117,7 +117,9 @@ function calculate(x) {
   const motorRequiredTorque=motorShaftPowerKw*9550/x.motorSpeed;
   const motorPeakTorque=Math.abs(peakDriveTorque)/(ratio*totalTransmissionEff);
   const motorDesignTorque=designDriveTorque/(ratio*totalTransmissionEff);
-  const motorRating=nextMotorRating(motorShaftPowerKw*x.sf);
+  const motorPowerByTorqueKw=motorDesignTorque*x.motorSpeed/9550;
+  const motorSizingBasisKw=Math.max(motorShaftPowerKw*x.sf,motorPowerByTorqueKw);
+  const motorRating=nextMotorRating(motorSizingBasisKw);
   const selectedMotorTorque=motorRating?motorRating*9550/x.motorSpeed:NaN;
   const availableGearboxTorque=Number.isFinite(selectedMotorTorque)?selectedMotorTorque*ratio*x.gearboxEff*x.couplingEff:NaN;
   const actualOutputRpm=x.motorSpeed/ratio;
@@ -130,7 +132,9 @@ function calculate(x) {
   if (x.resistanceMethod==="coefficient") missing.push("The friction coefficient method is a simplified estimate and does not model each belt, idler, seal or bearing loss separately.");
   if (x.idlerArrangement==="none") missing.push("Slider-bed friction coefficient is used; idler rolling resistance is not included.");
   if (x.extraCount>0 && x.extraD===0 && Number.isFinite(x.extraMoi)) missing.push("Additional component MOI is reflected using the drive shaft reference because component diameter was not supplied.");
-  if (x.direction==="downhill" && gravityForce<0 && Math.abs(resistanceForce)<Math.abs(gravityForce)) missing.push("Gravity may drive the conveyor; assess braking, regenerative operation and overhauling-load control.");
+  if (x.direction==="downhill" && resistanceForce<0) missing.push("Net steady force is overhauling downhill; assess braking, regenerative operation and overhauling-load control.");
+  if (Number.isFinite(availableGearboxTorque) && availableGearboxTorque < designDriveTorque) missing.push("Available gearbox output torque at the recommended motor rating is below the design torque requirement.");
+  missing.push("Motor starting / peak torque capability is not verified from a manufacturer torque-speed curve; confirm it for the selected motor and drive.");
   if (Math.abs(speedErrorPct)>5) missing.push("Selected gearbox ratio produces a belt speed more than 5% away from target; choose a different ratio or motor speed.");
   if (!motorRating) missing.push("Required motor rating exceeds the built-in standard motor rating list; obtain a manufacturer-specific selection.");
   const rows=[
@@ -144,13 +148,13 @@ function calculate(x) {
     ["Total system MOI at drive shaft",jTotal,"kg·m²"],["Steady resistance torque",resistanceTorque,"N·m"],["Acceleration torque",accelerationTorque,"N·m"],
     ["Peak drive torque",peakDriveTorque,"N·m"],["Drive design torque (service factor applied)",designDriveTorque,"N·m"],
     ["Required drive mechanical power",driveContinuousPowerKw,"kW"],["Required motor shaft power",motorShaftPowerKw,"kW"],
-    ["Recommended standard motor rating",motorRating??"Above list","kW"],["Required continuous motor torque",motorRequiredTorque,"N·m"],
+    ["Motor power basis from service-factor power",motorShaftPowerKw*x.sf,"kW"],["Motor power basis from design torque",motorPowerByTorqueKw,"kW"],["Recommended standard motor rating",motorRating??"Above list","kW"],["Required continuous motor torque",motorRequiredTorque,"N·m"],
     ["Required peak motor torque",motorPeakTorque,"N·m"],["Motor design torque requirement",motorDesignTorque,"N·m"],
     ["Gearbox ratio used",ratio,"—"],["Gearbox output speed",actualOutputRpm,"RPM"],["Actual belt speed at selected ratio",actualBeltSpeed,"m/s"],
     ["Belt speed deviation",speedErrorPct,"%"],["Available gearbox output torque at recommended motor rating",availableGearboxTorque,"N·m"],
     ["Estimated motor electrical input power",motorElectricalPowerKw,"kW"],["Estimated electrical energy per day",electricalEnergyKwhDay,"kWh/day"]
   ];
-  return {beltLoopM,beltMass,movingMass,normalLoad,selectedResistance,gravityForce,resistanceForce,linearAcceleration,targetPulleyRpm,targetOmega,angularAcceleration,jTotal,resistanceTorque,accelerationTorque,peakDriveTorque,designDriveTorque,driveContinuousPowerKw,motorShaftPowerKw,motorElectricalPowerKw,motorRequiredTorque,motorPeakTorque,motorDesignTorque,motorRating,selectedMotorTorque,availableGearboxTorque,ratio,actualOutputRpm,actualBeltSpeed,speedErrorPct,electricalEnergyKwhDay,rows,missing,totalTransmissionEff};
+  return {beltLoopM,beltMass,movingMass,normalLoad,selectedResistance,gravityForce,resistanceForce,linearAcceleration,targetPulleyRpm,targetOmega,angularAcceleration,jTotal,resistanceTorque,accelerationTorque,peakDriveTorque,designDriveTorque,driveContinuousPowerKw,motorShaftPowerKw,motorElectricalPowerKw,motorRequiredTorque,motorPeakTorque,motorDesignTorque,motorPowerByTorqueKw,motorSizingBasisKw,motorRating,selectedMotorTorque,availableGearboxTorque,ratio,actualOutputRpm,actualBeltSpeed,speedErrorPct,electricalEnergyKwhDay,rows,missing,totalTransmissionEff};
 }
 function fmt(v, digits=3) {
   if (typeof v==="string") return v;
