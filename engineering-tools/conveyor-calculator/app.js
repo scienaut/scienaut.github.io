@@ -167,7 +167,7 @@ function showError(errors) {
   $("status").className="status fail";
   $("warnings").innerHTML=errors.map(x=>'<div class="warning error">'+x+'</div>').join("");
 }
-let last=null;
+if (typeof document !== "undefined") {\nlet last=null;
 function render(result) {
   last=result;
   $("status").textContent=result.missing.length?"CHECK ASSUMPTIONS":"CALCULATED";
@@ -221,3 +221,4 @@ $("downloadCsv").addEventListener("click",()=>{
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="conveyor-calculation-v1-1.csv";a.click();URL.revokeObjectURL(a.href);
 });
 $("printReport").addEventListener("click",()=>window.print());
+\n}\n\nexport { calculate, validate, readInputs, hollowCylinderMoi, componentMoi, nearestRatio, nextMotorRating };\n
