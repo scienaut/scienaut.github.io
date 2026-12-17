@@ -60,6 +60,12 @@ function validate(x) {
   if (x.tailInner<0 || x.tailInner>=x.tailD) e.push("Tail pulley inner diameter must be smaller than its outer diameter.");
   if (x.idlerArrangement!=="none" && ((x.carryingCount+x.returnCount)>0) && x.idlerD<=0) e.push("Enter a valid idler diameter when idlers are enabled.");
   if (x.extraCount>0 && x.extraD<=0 && !(Number.isFinite(x.extraMoi)&&x.extraMoi>=0)) e.push("Enter the additional component diameter or direct MOI.");
+  for (const [v,l] of [[x.loopOverrideMm,"Belt loop length"],[x.motorInertia,"Motor rotor inertia"],[x.gearboxInputInertia,"Gearbox input inertia"],[x.gearboxOutputInertia,"Gearbox output inertia"],[x.driveMoi,"Drive pulley MOI"],[x.tailMoi,"Tail pulley MOI"],[x.extraMoi,"Additional component MOI"],[x.idlerMoi,"Idler MOI"]]) {
+    if (Number.isFinite(v) && v < 0) e.push(l+" cannot be negative.");
+  }
+  if (!Number.isInteger(x.extraCount) || !Number.isInteger(x.carryingCount) || !Number.isInteger(x.returnCount) || !Number.isInteger(x.starts)) e.push("Component counts and starts per hour must be whole numbers.");
+  if (x.loopOverrideMm < 0) e.push("Belt loop length override cannot be negative.");
+  if (x.resistanceMethod==="direct" && x.directForce<0) e.push("Measured resistance force cannot be negative.");
   if (Number.isFinite(x.gearRatio) && x.gearRatio<1) e.push("Gearbox reduction ratio must be at least 1:1.");
   return e;
 }
@@ -189,6 +195,7 @@ $("resistanceMethod").addEventListener("change",()=>{
  $("directForceLabel").classList.toggle("hidden",!direct);
  $("coefficientLabel").classList.toggle("hidden",direct);
 });
+$("idlerArrangement").dispatchEvent(new Event("change"));
 $("calc-form").addEventListener("submit",event=>{
  event.preventDefault();
  const x=readInputs(), errors=validate(x);
