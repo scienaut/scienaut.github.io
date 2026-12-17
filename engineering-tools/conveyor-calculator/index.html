@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Belt conveyor force, inertia, torque, power and motor/gearbox sizing calculator.">
+<title>Belt Conveyor Engineering Calculator V1.1</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">SCIENAUT · ENGINEERING TOOLS</div><h1>Belt Conveyor Engineering Calculator</h1><p>Version 1.1 · Force, inertia, torque, power and drive sizing</p></div><span class="version">V1.1</span></header>
+<main>
+<section class="notice"><strong>Engineering calculation status: preliminary sizing.</strong> Enter project-specific data. The simplified resistance model is not an ISO 5048 or CEMA implementation. Verify final selections against component manufacturer data and the actual conveyor duty.</section>
+<form id="calc-form">
+<div class="layout">
+<section class="panel">
+<h2>01 · Conveyor configuration</h2>
+<div class="fields">
+<label>Conveyor centre distance <span>mm</span><input id="centreDistance" type="number" min="1" step="any" value="1500" required></label>
+<label>Inclination angle <span>deg</span><input id="angle" type="number" min="0" max="75" step="any" value="0" required></label>
+<label>Travel direction <span>—</span><select id="direction"><option value="uphill">Uphill</option><option value="downhill">Downhill</option></select></label>
+<label>Payload mass <span>kg</span><input id="payloadMass" type="number" min="0" step="any" value="100" required></label>
+<label>Target belt speed <span>m/s</span><input id="beltSpeed" type="number" min="0.001" step="any" value="0.25" required></label>
+<label>Acceleration time <span>s</span><input id="accelTime" type="number" min="0.01" step="any" value="2" required></label>
+<label>Operating duty cycle <span>%</span><input id="dutyCycle" type="number" min="0" max="100" step="any" value="100"></label>
+<label>Starts per hour <span>starts/h</span><input id="startsPerHour" type="number" min="0" step="1" value="6"></label>
+<label>Operating hours per day <span>h/day</span><input id="hoursPerDay" type="number" min="0" step="any" value="8"></label>
+</div>
+</section>
+<section class="panel">
+<h2>02 · Belt specifications</h2>
+<div class="fields">
+<label>Belt material <span>—</span><select id="beltMaterial"><option>PU</option><option>PVC</option><option>Rubber</option><option>Nylon</option><option>EPDM</option><option>Fabric reinforced</option><option>Other / custom</option></select></label>
+<label>Belt width <span>mm</span><input id="beltWidth" type="number" min="1" step="any" value="160"></label>
+<label>Belt thickness <span>mm</span><input id="beltThickness" type="number" min="0" step="any" value="3"></label>
+<label>Belt mass per unit length <span>kg/m</span><input id="beltMassPerM" type="number" min="0" step="any" value="2"></label>
+<label>Total belt loop length <span>mm · optional override</span><input id="beltLoopLength" type="number" min="0" step="any" placeholder="Auto-estimated from geometry"></label>
+</div>
+<p class="help">If loop length is blank, an approximate two-pulley loop length is calculated from centre distance and pulley diameters. Replace it with the actual belt path length when known.</p>
+</section>
+<section class="panel">
+<h2>03 · Pulley specifications</h2>
+<div class="fields">
+<label>Drive pulley diameter <span>mm</span><input id="driveDiameter" type="number" min="1" step="any" value="100" required></label>
+<label>Drive pulley mass <span>kg</span><input id="driveMass" type="number" min="0" step="any" value="3"></label>
+<label>Drive pulley inner diameter <span>mm</span><input id="driveInner" type="number" min="0" step="any" value="40"></label>
+<label>Drive pulley MOI <span>kg·m² · optional direct value</span><input id="driveMoi" type="number" min="0" step="any" placeholder="Leave blank for hollow-cylinder estimate"></label>
+<label>Tail pulley diameter <span>mm</span><input id="tailDiameter" type="number" min="1" step="any" value="100" required></label>
+<label>Tail pulley mass <span>kg</span><input id="tailMass" type="number" min="0" step="any" value="2"></label>
+<label>Tail pulley inner diameter <span>mm</span><input id="tailInner" type="number" min="0" step="any" value="30"></label>
+<label>Tail pulley MOI <span>kg·m² · optional direct value</span><input id="tailMoi" type="number" min="0" step="any" placeholder="Leave blank for hollow-cylinder estimate"></label>
+</div>
+<p class="help">Pulley inertia uses a uniform hollow-cylinder approximation when a direct MOI is not supplied. Enter a verified MOI for non-uniform or complex pulley construction.</p>
+<div class="subpanel"><h3>Additional rotating components</h3><div class="fields">
+<label>Additional pulley / roller count <span>Nos.</span><input id="extraCount" type="number" min="0" step="1" value="0"></label>
+<label>Component diameter <span>mm</span><input id="extraDiameter" type="number" min="0" step="any" value="0"></label>
+<label>Mass per component <span>kg</span><input id="extraMass" type="number" min="0" step="any" value="0"></label>
+<label>MOI per component <span>kg·m² · optional</span><input id="extraMoi" type="number" min="0" step="any" placeholder="Optional direct value"></label>
+</div></div>
+</section>
+<section class="panel">
+<h2>04 · Optional idler configuration</h2>
+<label class="wide">Idler arrangement <span>—</span><select id="idlerArrangement"><option value="none">No idlers (slider bed)</option><option value="carrying">Carrying idlers only</option><option value="return">Return idlers only</option><option value="both">Carrying + return idlers</option></select></label>
+<div id="idlerFields" class="fields disabled">
+<label>Carrying idler count <span>Nos.</span><input id="carryingCount" type="number" min="0" step="1" value="0"></label>
+<label>Return idler count <span>Nos.</span><input id="returnCount" type="number" min="0" step="1" value="0"></label>
+<label>Idler diameter <span>mm</span><input id="idlerDiameter" type="number" min="0" step="any" value="0"></label>
+<label>Idler mass per roller <span>kg</span><input id="idlerMass" type="number" min="0" step="any" value="0"></label>
+<label>Idler MOI per roller <span>kg·m² · optional</span><input id="idlerMoi" type="number" min="0" step="any" placeholder="Optional direct value"></label>
+</div>
+<p class="help">Idlers are optional. With no idlers selected, the model uses slider-bed friction. Idler mass is not added to translating mass; idler rotational inertia is reflected to the drive pulley shaft.</p>
+</section>
+<section class="panel">
+<h2>05 · Resistance and mechanical parameters</h2>
+<div class="fields">
+<label>Resistance calculation method <span>—</span><select id="resistanceMethod"><option value="coefficient">Coefficient based</option><option value="direct">Direct resistance force</option></select></label>
+<label id="coefficientLabel">Rolling / sliding friction coefficient <span>dimensionless</span><input id="frictionCoefficient" type="number" min="0" step="any" value="0.03"></label>
+<label id="directForceLabel" class="hidden">Measured resistance force <span>N</span><input id="directForce" type="number" min="0" step="any" value="0"></label>
+<label>Bearing resistance <span>N</span><input id="bearingResistance" type="number" min="0" step="any" value="0"></label>
+<label>Additional mechanical resistance <span>N</span><input id="otherResistance" type="number" min="0" step="any" value="0"></label>
+<label>Service factor <span>—</span><input id="serviceFactor" type="number" min="1" step="any" value="1.5"></label>
+<label>Coupling / transmission efficiency <span>%</span><input id="couplingEfficiency" type="number" min="1" max="100" step="any" value="98"></label>
+</div>
+<p class="help">Coefficient mode is a simplified estimate: coefficient × total normal load. Direct-force mode accepts a measured or independently calculated resistance force. Do not enter the same losses again as bearing or additional resistance.</p>
+</section>
+<section class="panel">
+<h2>06 · Motor and gearbox</h2>
+<div class="fields">
+<label>Motor type <span>—</span><select id="motorType"><option>AC induction</option><option>BLDC</option><option>PMSM</option><option>Servo</option><option>DC</option></select></label>
+<label>Motor rated speed <span>RPM</span><input id="motorSpeed" type="number" min="1" step="any" value="1440" required></label>
+<label>Motor rotor inertia <span>kg·m² · optional</span><input id="motorInertia" type="number" min="0" step="any" placeholder="Not supplied"></label>
+<label>Gearbox type <span>—</span><select id="gearboxType"><option>Helical</option><option>Worm</option><option>Planetary</option><option>Bevel helical</option><option>Parallel shaft</option></select></label>
+<label>Gearbox ratio <span>— · optional</span><input id="gearRatio" type="number" min="1" step="any" placeholder="Automatic recommendation"></label>
+<label>Gearbox input inertia <span>kg·m² · optional</span><input id="gearboxInputInertia" type="number" min="0" step="any" placeholder="Not supplied"></label>
+<label>Gearbox output inertia <span>kg·m² · optional</span><input id="gearboxOutputInertia" type="number" min="0" step="any" placeholder="Not supplied"></label>
+<label>Gearbox efficiency <span>%</span><input id="gearboxEfficiency" type="number" min="1" max="100" step="any" value="90"></label>
+<label>Motor efficiency <span>%</span><input id="motorEfficiency" type="number" min="1" max="100" step="any" value="88"></label>
+</div>
+<p class="help">Motor rated power is calculated as an output. If motor or gearbox inertia is not entered, it is excluded and the report warns that acceleration torque may be underestimated. Gearbox ratios are user-selectable or automatically recommended from common candidate ratios.</p>
+</section>
+</div>
+<div class="actions"><button type="submit" class="primary">Calculate conveyor drive</button><button type="reset" class="secondary">Reset inputs</button></div>
+</form>
+<section id="results" class="results" aria-live="polite">
+<div class="result-head"><div><div class="eyebrow">ENGINEERING RESULTS</div><h2>Calculation summary</h2></div><span id="status" class="status">Awaiting inputs</span></div>
+<div id="kpis" class="kpis"><article><small>Required motor power</small><strong>—</strong><span>kW</span></article><article><small>Drive design torque</small><strong>—</strong><span>N·m</span></article><article><small>Drive pulley speed</small><strong>—</strong><span>RPM</span></article><article><small>Recommended ratio</small><strong>—</strong><span>ratio</span></article></div>
+<div id="warnings" class="warnings"></div>
+<div class="table-wrap"><table><thead><tr><th>Calculated parameter</th><th>Result</th><th>Unit</th></tr></thead><tbody id="resultRows"><tr><td colspan="3">Enter inputs and calculate to view the detailed results.</td></tr></tbody></table></div>
+<div class="subpanel"><h3>Calculation method and assumptions</h3><div id="methodNotes" class="notes">Results and assumptions will appear here.</div></div>
+<div class="actions"><button id="downloadCsv" class="secondary" type="button" disabled>Export results CSV</button><button id="printReport" class="secondary" type="button" disabled>Print / Save PDF</button></div>
+</section>
+<footer>V1.1 · SI units internally · Preliminary engineering calculator · Verify final design with manufacturer data and application-specific standards.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
