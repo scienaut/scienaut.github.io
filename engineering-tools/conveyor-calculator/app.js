@@ -200,6 +200,13 @@ $("resistanceMethod").addEventListener("change",()=>{
  $("coefficientLabel").classList.toggle("hidden",direct);
 });
 $("idlerArrangement").dispatchEvent(new Event("change"));
+function refreshResistanceLabel(){
+ const label=$("coefficientLabel").querySelector("span");
+ if($("idlerArrangement").value==="none") label.textContent="slider-bed friction coefficient · dimensionless";
+ else label.textContent="idler rolling resistance coefficient · dimensionless";
+}
+$("idlerArrangement").addEventListener("change",refreshResistanceLabel);
+refreshResistanceLabel();
 $("calc-form").addEventListener("submit",event=>{
  event.preventDefault();
  const x=readInputs(), errors=validate(x);
