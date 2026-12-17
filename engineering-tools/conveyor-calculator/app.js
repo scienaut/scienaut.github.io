@@ -218,8 +218,7 @@ $("calc-form").addEventListener("submit",event=>{
 $("calc-form").addEventListener("reset",()=>{setTimeout(()=>{last=null;$("status").textContent="Awaiting inputs";$("status").className="status";$("warnings").innerHTML="";$("resultRows").innerHTML='<tr><td colspan="3">Enter inputs and calculate to view the detailed results.</td></tr>';$("kpis").innerHTML='<article><small>Required motor power</small><strong>—</strong><span>kW</span></article><article><small>Drive design torque</small><strong>—</strong><span>N·m</span></article><article><small>Drive pulley speed</small><strong>—</strong><span>RPM</span></article><article><small>Recommended ratio</small><strong>—</strong><span>ratio</span></article>';},0);});
 $("downloadCsv").addEventListener("click",()=>{
  if(!last)return;
- const csv=[["Calculated parameter","Result","Unit"],...last.rows].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r
-");
+ const csv=[["Calculated parameter","Result","Unit"],...last.rows].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\\r\\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="conveyor-calculation-v1-1.csv";a.click();URL.revokeObjectURL(a.href);
 });
 $("printReport").addEventListener("click",()=>window.print());
